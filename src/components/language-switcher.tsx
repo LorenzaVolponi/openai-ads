@@ -63,7 +63,8 @@ export function LanguageSwitcher() {
     const translationProxy = isTranslationProxy();
     const language = detectedLanguage();
     const englishEdition = isEnglishEdition();
-    const saved = window.localStorage.getItem(STORAGE_KEY) as LanguagePreference | null;
+    let saved: LanguagePreference | null = null;
+    try { saved = window.localStorage.getItem(STORAGE_KEY) as LanguagePreference | null; } catch { /* storage may be blocked */ }
 
     const uiTimer = window.setTimeout(() => {
       setDisabled(translationProxy);
@@ -100,7 +101,7 @@ export function LanguageSwitcher() {
 
     let redirectTimer: number | undefined;
     if (!language.startsWith("pt")) {
-      window.localStorage.setItem(STORAGE_KEY, "auto");
+      try { window.localStorage.setItem(STORAGE_KEY, "auto"); } catch { /* optional storage */ }
       redirectTimer = window.setTimeout(() => goToLanguage(language, true), 350);
     }
 
@@ -111,7 +112,7 @@ export function LanguageSwitcher() {
   }, []);
 
   const choose = (preference: LanguagePreference) => {
-    window.localStorage.setItem(STORAGE_KEY, preference);
+    try { window.localStorage.setItem(STORAGE_KEY, preference); } catch { /* optional storage */ }
     setOpen(false);
     goToLanguage(preference === "auto" ? detectedLanguage() : preference);
   };
@@ -158,7 +159,7 @@ export function LanguageSwitcher() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         className="inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white px-4 text-xs font-black text-zinc-800 shadow-lg transition hover:border-zinc-500"
-        aria-label="Escolher idioma"
+        aria-label={edition === "en" ? "EN — Choose language" : "PT — Escolher idioma"}
         aria-expanded={open}
       >
         <Globe2 className="h-4 w-4" /> {edition.toUpperCase()}

@@ -171,6 +171,21 @@ export default function HomeV2() {
           </div>
         </section>
 
+        <section id="belo-horizonte" className="content-auto scroll-mt-24 border-y border-zinc-200 bg-[#fafaf8]">
+          <div className="mx-auto max-w-7xl px-4 py-14 md:px-6">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">IA aplicada · Belo Horizonte e Minas Gerais</p>
+            <h2 className="mt-4 max-w-3xl font-serif text-4xl tracking-tight md:text-5xl">Da informação à estratégia local.</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-600">Para empresas, profissionais e agências de BH que desejam compreender publicidade conversacional e descoberta por IA, o observatório reúne material editorial. Para aprofundar a aplicação de IA no negócio, consulte as páginas de expertise da VOLPONI.TECH. Não oferecemos acesso privilegiado a anúncios nem garantimos disponibilidade, alcance ou posição no ChatGPT.</p>
+            <nav aria-label="Conhecimento e expertise em IA em Belo Horizonte" className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[
+                ["https://volponi.tech/expertise/especialista-ia-belo-horizonte","Especialista em IA em BH","Conheça a abordagem de inteligência aplicada."],
+                ["https://volponi.tech/expertise/consultoria-inteligencia-artificial-belo-horizonte","Consultoria de IA em BH","Estratégia, processos e casos de uso."],
+                ["https://volponi.tech/expertise/ensino-inteligencia-artificial-belo-horizonte","Ensino de IA em BH","Aprendizado e formação aplicada."],
+              ].map(([href,title,desc])=><a key={href} href={href} className="rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-zinc-500"><h3 className="font-bold">{title} ↗</h3><p className="mt-2 text-sm text-zinc-600">{desc}</p></a>)}
+            </nav>
+            <a href="https://volponi.tech/hub" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">Conhecer o ecossistema VOLPONI <ArrowUpRight size={15}/></a>
+          </div>
+        </section>
         <AuthorShowcase />
 
         <section className="bg-zinc-950 text-white">
